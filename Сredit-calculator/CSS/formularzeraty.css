@@ -1,0 +1,141 @@
+body {
+  margin: 0;
+  background-color: #4ae;
+  color: #000040;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+}
+
+#container {
+  background-color: white;
+  width: 800px;
+  height: 500px;
+  margin: 20px auto;
+  padding: 0;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+#header {
+  background-color: navy;
+  color: #8080ff;
+  text-align: center;
+  padding: 0px;
+  margin: 0;
+}
+
+#header h2 {
+  margin: 0;
+  padding: 5px 0;
+  color: white;
+}
+
+#menu button:hover {
+  background-color: whitesmoke;
+  color: black;
+}
+
+#menu {
+  background: #ffffff;
+  padding: 10px;
+}
+
+#menu {
+  margin-left: 40px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+#menu button {
+  background-color: #ccccff;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#formularz b {
+  text-align: left;
+}
+
+#formularz label {
+  margin-left: 7px;
+  font-size: 16px;
+}
+
+#formularz {
+  background-color: #c6d9f1;
+  padding: 15px 20px;
+  width: 200px;
+  margin-bottom: 200px;
+}
+
+label {
+  display: inline-block;
+  width: 140px;
+}
+
+#obliczBtn {
+  margin-left: 100px;
+}
+
+.clearfix {
+  display: flex;
+  gap: 20px;
+}
+
+#formularz {
+  flex: 1;
+}
+
+#sideboxes > div:first-child {
+  margin-top: 20px;
+}
+
+#sideboxes {
+    float: right;
+    width: 180px;
+    height: 350px;
+    color: white;
+}
+
+#sideboxes > div {
+  background-color: navy;
+  color: white;
+  padding: 15px;
+  margin-bottom: 20px;
+
+}
+
+#sideboxes > div a {
+  color: white;
+  text-decoration: underline;
+}
+
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  min-width: 250px;
+}
+
+.dropdown-content button {
+  width: 100%;
+  padding: 8px;
+  text-align: left;
+}
+
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+

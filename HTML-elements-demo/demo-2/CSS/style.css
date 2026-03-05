@@ -1,0 +1,29 @@
+/* Zadanie 1.1 */
+
+body {
+    background: #4ae;
+    color: #000040;
+}
+
+h1, #stopka {
+    background: #000040;
+    color: #8080ff;
+    text-align: center;
+}
+
+#tresc {
+    background: #80ffff;
+}
+
+/* Zadanie 1.2 */
+
+#menu {
+    background: #ffffff;
+}
+
+#menu2 {
+    background-color: rgb(167, 209, 236);
+}
+
+
+

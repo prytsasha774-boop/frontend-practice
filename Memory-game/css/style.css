@@ -1,0 +1,75 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: white;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #f7931e;
+    color: white;
+    font-weight: bold;
+    letter-spacing: 6px;
+    padding: 10px 0;
+    font-size: 24px;
+}
+
+nav {
+    margin: 20px 0;
+}
+
+#NowaGra {
+    background-color: #559a2a;
+    color: white;
+    font-weight: bold;
+    padding: 6px 18px;
+    font-size: 15px;
+    border-radius: 5px;
+}
+
+section#plansza {
+    display: grid;
+    grid-template-columns: repeat(5, 150px);
+    grid-gap: 15px;
+    justify-content: center;
+}
+
+.karta.hidden {
+    visibility: hidden;
+}
+
+.karta {
+    width: 150px;
+    height: 100px;
+    position: relative;
+}
+
+.karta img {
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+}
+
+#rezultat {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #f7931e;
+    color: #000;
+    padding: 25px 50px;
+    font-size: 24px;
+    font-weight: bold;
+    border-radius: 10px;
+    display: none;
+}
+
+footer {
+    background-color: #f7931e;
+    color: white;
+    padding: 5px 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}

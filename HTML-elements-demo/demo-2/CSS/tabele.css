@@ -1,0 +1,32 @@
+table {
+    background:#ffffb3;
+    text-align:center;
+    border:1pt solid #000040;
+    }
+
+caption {
+    font-size:150%
+    }
+
+tfoot, thead {
+    background:#0000a0;
+    color:#ffffff;
+    font-size:120%
+    }
+
+td, th {
+    border:1pt solid #000040;
+    }
+
+tfoot a {
+    color:#ffffff;
+    }
+
+*.parzysty {
+    background:#ffffff;
+    }
+
+body {
+    background: #4ae;
+    color: #000040;
+    }

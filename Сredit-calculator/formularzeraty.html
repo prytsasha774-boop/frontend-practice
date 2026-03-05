@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Szybki kurs HTML - Pożyczka</title>
+    <link rel="stylesheet" href="CSS/formularzeraty.css">
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+    <script src="JS/funkcje.js"></script>
+</head>
+<body>
+
+  <div id="container">
+    <div id="header">
+      <h2>Szybki kurs HTML</h2>
+    </div>
+
+    <div id="menu">
+      <button>Podstawy</button>
+      <button>Tabele</button>
+      
+      <div class="dropdown">
+        <button>Formularze</button>
+        <div class="dropdown-content">
+          <button onclick="alert('Pola formularza')">Pola formularza</button>
+          <button onclick="alert('Obliczenia w formularzu')">Obliczenia w formularzu</button>
+        </div>
+      </div>
+
+      <button>Galeria</button>
+    </div>
+
+    <div class="clearfix">
+      <div id="formularz">
+        <b>Pożyczka</b>
+        <br /><br />  
+        <div class="form-row">
+          <label>Kwota:</label>
+          <input type="text" id="kwota" value="1000" />
+        </div>
+        <div class="form-row">
+          <label>Ile rat:</label>
+          <input type="text" id="liczbaRat" value="10" />
+        </div>
+        <div class="form-row">
+          <label>Procent:</label>
+          <input type="text" id="procent" value="10" />
+        </div>
+        <label>Rata miesięczna:</label>
+        <input type="text" id="rataMiesieczna" readonly value=104.64 disabled>
+        <div class="form-row">
+          <label>Kwota z odsetkami:</label>
+          <input type="text" id="kwotaZOdsetkami" readonly value="1046.40" disabled />
+        </div>
+        <button id="obliczBtn" onclick="obliczRate()">Oblicz ratę stałą</button>
+      </div>
+
+
+    <div id="sideboxes">
+    <div>
+        <b>Walidatory:</b>
+        <ul>
+        <li><a href="#">HTML</a></li>
+        <li><a href="#">CSS</a></li>
+        </ul>
+    </div>
+    
+    <div>
+        <b>Kursy:</b>
+        <ul>
+        <li><a href="#">HTML</a></li>
+        <li><a href="#">CSS</a></li>
+        <li><a href="#">JS</a></li>
+        <li><a href="#">PHP</a></li>
+        </ul>
+    </div>
+    </div>
+  </div>
+</body>
+</html>

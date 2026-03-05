@@ -1,0 +1,73 @@
+<!--
+Strona prezentuje działanie mechanizmu Session Storage w przeglądarce.
+Użytkownik może dodawać kolory do tabeli, które są przechowywane tymczasowo
+w pamięci sesji przeglądarki.
+
+Dane zapisane w Session Storage zostają usunięte po zamknięciu strony.
+-->
+
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Session Storage</title>
+
+    <link rel="stylesheet" href="../css/session.css">
+</head>
+
+<body>
+
+<div class="burger" id="burger">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<header class="header" id="header">
+  <nav class="nav">
+    <a href="main.html">Home</a>
+    <a href="geo.html">Geolokalizacja</a>
+    <a href="local.html">Local Storage</a>
+    <a href="session.html">Session Storage</a>
+    <a href="cookies.html">Cookies</a>
+  </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Session Storage</h1>
+        <p>
+            Zapisuj kolory do tabeli przy użyciu Session Storage przeglądarki.
+            Dane są usuwane po zamknięciu strony.
+        </p>
+        <a onclick="scrollToSession()" class="btn">Do Session Storage</a>
+    </div>
+</section>
+
+<div class="local-container" id="session">
+    <div class="local-card">
+        <h3>Dodaj kolor</h3>
+
+        <input type="text" id="hex" placeholder="Kod HEX (np. FF00AA)">
+        <input type="text" id="name" placeholder="Nazwa koloru">
+
+        <a onclick="savePair()" class="btnSec">Zapisz parę</a>
+        <a onclick="clearPairs()" class="btnSec">Wyczyść dane</a>
+    </div>
+
+    <div class="local-card">
+        <h3>Zapisane kolory</h3>
+        <div id="result" class="local-result"></div>
+        <a onclick="showPairs()" class="btn">Wyświetl</a>
+    </div>
+
+</div>
+
+<footer class="footer">
+    <p>© School 2026 Wszystkie prawa zastrzeżone.</p>
+</footer>
+
+<script src="../js/session.js"></script>
+</body>
+</html>

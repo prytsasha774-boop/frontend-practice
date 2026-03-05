@@ -1,0 +1,76 @@
+<!--
+Strona prezentuje działanie mechanizmu Local Storage w przeglądarce.
+Użytkownik może dodawać produkty do koszyka oraz zapisywać je lokalnie
+w przeglądarce internetowej.
+
+Dane zapisane w Local Storage pozostają dostępne nawet po
+odświeżeniu strony lub ponownym jej otwarciu.
+-->
+
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Local Storage</title>
+
+    <link rel="stylesheet" href="../css/local.css">
+</head>
+
+<body>
+
+<div class="burger" id="burger">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<header class="header" id="header">
+  <nav class="nav">
+    <a href="main.html">Home</a>
+    <a href="geo.html">Geolokalizacja</a>
+    <a href="local.html">Local Storage</a>
+    <a href="session.html">Session Storage</a>
+    <a href="cookies.html">Cookies</a>
+  </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Local Storage</h1>
+        <p>
+            Zapisuj produkty w koszyku przy użyciu Local Storage przeglądarki.
+            Dane pozostają zapisane nawet po odświeżeniu strony.
+        </p>
+        <a onclick="scrollToLocal()" class="btn">Do Local Storage</a>
+    </div>
+</section>
+
+<div class="local-container" id="local">
+    <div class="local-card">
+        <h3>Dodaj produkt</h3>
+
+        <input id="nazwa" placeholder="Nazwa produktu">
+        <input id="cena" placeholder="Cena" type="number">
+        <input id="kolor" placeholder="Kolor">
+        <input id="sztuk" placeholder="Liczba sztuk" type="number">
+
+        <a onclick="addProduct()" class="btnSec">Zapisz produkt</a>
+        <a onclick="clearCart()" class="btnSec">Wyczyść koszyk</a>
+    </div>
+
+    <div class="local-card">
+        <h3>Koszyk</h3>
+        <input id="search" placeholder="Szukaj po nazwie..." onkeyup="searchProducts()">
+        <div id="result" class="local-result"></div>
+        <a onclick="showCart()" class="btn">Wyświetl koszyk</a>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>© School 2026 Wszystkie prawa zastrzeżone.</p>
+</footer>
+
+<script src="../js/local.js"></script>
+</body>
+</html>

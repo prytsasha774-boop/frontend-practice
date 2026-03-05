@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Koszyk – edycja i usuwanie</title>
+</head>
+<body>
+
+<h2>Koszyk produktów</h2>
+
+<form>
+    <input id="nazwa" placeholder="Nazwa produktu"><br>
+    <input id="cena" placeholder="Cena" type="number"><br>
+    <input id="kolor" placeholder="Kolor"><br>
+    <input id="sztuk" placeholder="Liczba sztuk" type="number"><br><br>
+
+    <button type="button" onclick="addProduct()">Dodaj produkt</button>
+    <button type="button" onclick="showCart()">Pokaż koszyk</button>
+    <button type="button" onclick="clearCart()">Usuń wszystkie</button>
+</form>
+
+<h3>Wyszukaj produkt:</h3>
+<input id="search" placeholder="Szukaj po nazwie..." onkeyup="searchProducts()">
+
+<h3>Wynik:</h3>
+<div id="result"></div>
+
+<script>
+function loadCart() {
+    return JSON.parse(localStorage.getItem("cart")) || [];
+}
+
+function saveCart(cart) {
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function addProduct() {
+    let cart = loadCart();
+    cart.push({
+        nazwa: nazwa.value,
+        cena: Number(cena.value),
+        kolor: kolor.value,
+        sztuk: Number(sztuk.value)
+    });
+    saveCart(cart);
+    showCart();
+}
+
+function deleteProduct(i) {
+    let cart = loadCart();
+    cart.splice(i, 1);
+    saveCart(cart);
+    showCart();
+}
+
+function editProduct(i) {
+    let cart = loadCart();
+    let item = cart[i];
+
+    let newName = prompt("Nowa nazwa:", item.nazwa);
+    let newPrice = prompt("Nowa cena:", item.cena);
+    let newColor = prompt("Nowy kolor:", item.kolor);
+    let newQty = prompt("Nowa ilość:", item.sztuk);
+
+    cart[i] = {
+        nazwa: newName,
+        cena: Number(newPrice),
+        kolor: newColor,
+        sztuk: Number(newQty)
+    };
+
+    saveCart(cart);
+    showCart();
+}
+
+function showCart(filtered = null) {
+    let cart = filtered || loadCart();
+    if (cart.length === 0) {
+        result.innerHTML = "<p>Koszyk pusty.</p>";
+        return;
+    }
+
+    let html = `<table border="1" cellpadding="4">
+        <tr><th>Nazwa</th><th>Cena</th><th>Kolor</th><th>Sztuk</th><th>Akcje</th></tr>`;
+
+    cart.forEach((p, i) => {
+        html += `<tr>
+            <td>${p.nazwa}</td>
+            <td>${p.cena}</td>
+            <td>${p.kolor}</td>
+            <td>${p.sztuk}</td>
+            <td>
+                <button onclick="editProduct(${i})">Edytuj</button>
+                <button onclick="deleteProduct(${i})">Usuń</button>
+            </td>
+        </tr>`;
+    });
+
+    html += "</table>";
+    result.innerHTML = html;
+}
+
+function searchProducts() {
+    let q = search.value.trim();
+    let cart = loadCart();
+    let filtered = cart.filter(p => p.nazwa.match(new RegExp(q, "i")));
+    showCart(filtered);
+}
+
+function clearCart() {
+    localStorage.removeItem("cart");
+    showCart([]);
+}
+</script>
+
+</body>
+</html>

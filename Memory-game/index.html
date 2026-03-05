@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8" />
+    <title>Gra Memory</title>
+    <script src="http://code.jquery.com/jquery-latest.pack.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>M E M O R Y</header>
+
+<nav>
+    <button id="NowaGra">Nowa gra</button>
+    <br><br><span style="margin-left:10px;">Wynik (im mniej, tym lepiej): <b id="proby">0</b></span>
+</nav>
+ 
+<section id="plansza"></section>
+<div id="rezultat"></div>
+
+<footer>@TS 2015</footer>
+
+<script>
+$(document).ready(function() {
+    let proby = 0;
+    let pierwszaKarta = null;
+    let blokada = false;
+    let imgArray = [];
+
+    function startGame() {
+        proby = 0;
+        $("#proby").text(proby);
+        pierwszaKarta = null;
+        blokada = false;
+        $("#rezultat").hide();
+
+        imgArray = [0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9];
+        imgArray.sort(() => Math.random() - 0.5);
+
+        let planszaHtml = "";
+        for (let i = 0; i < 20; i++) {
+            planszaHtml += `
+                <div class="karta" data-index="${i}">
+                    <img id="a${i}" class="awers" src="img/i0${imgArray[i]}.jpg" style="display:none;" />
+                    <img id="r${i}" class="rewers click" src="img/i10.jpg" />
+                </div>
+            `;
+        }
+        $("#plansza").html(planszaHtml);
+        $(".click").click(handleClick);
+    }
+
+    function handleClick(event) {
+        if (blokada) return;
+
+        const id = event.target.id;
+        const nr = id.substring(1);
+        if ($("#a" + nr).is(":visible")) return;
+
+        $("#r" + nr).hide();
+        $("#a" + nr).show();
+
+        if (pierwszaKarta === null) {
+            pierwszaKarta = nr;
+        } else {
+            proby++;
+            $("#proby").text(proby);
+
+            if (imgArray[pierwszaKarta] === imgArray[nr]) {
+                if (imgArray[pierwszaKarta] === 9) {
+                    $(".karta").each(function() {
+                        $(this).find(".awers").show();
+                        $(this).find(".rewers").hide();
+                        $(this).removeClass("hidden");
+                    });
+                    $("#rezultat").show().html(`<h2>Gratulacje!</h2><p>Twój wynik: ${proby}</p>`);
+                } else {
+                    $(`#a${nr}`).parent().addClass("hidden");
+                    $(`#a${pierwszaKarta}`).parent().addClass("hidden");
+
+                    if ($(".karta:not(.hidden)").length === 0) {
+                        $("#rezultat").show().html(`<h2>Gratulacje!</h2><p>Twój wynik: ${proby}</p>`);
+                    }
+                }
+                pierwszaKarta = null;
+            } else {
+                blokada = true;
+                setTimeout(() => {
+                    $("#a" + nr).hide();
+                    $("#r" + nr).show();
+                    $("#a" + pierwszaKarta).hide();
+                    $("#r" + pierwszaKarta).show();
+                    pierwszaKarta = null;
+                    blokada = false;
+                }, 700);
+            }
+        }
+    }
+
+    $("#NowaGra").click(() => startGame());
+    startGame();
+});
+
+</script>
+
+</body>
+</html>

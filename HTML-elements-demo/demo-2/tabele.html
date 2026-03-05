@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Szybki kurs HTML - Tabele</title>
+    <link rel="stylesheet" href="CSS/tabele.css" type="text/css" >
+</head>
+<body>
+    <h2>Przykladowa tabela HTML:</h2>
+    
+    <table>
+        <caption id="caption">Popularnosc jezykow programowania</caption>
+        <thead>
+            <tr>
+                <th rowspan="2">Jezyk programowania</th>
+                <th colspan="2">Pozycja</th>
+            </tr>
+            <tr>
+                <th>Luty 2020</th>
+                <th>2015</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Java</td>
+                <td>1</td>
+                <td>2</td>
+            </tr>
+            <tr class="parzysty">
+                <td>C</td>
+                <td>2</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>Python</td>
+                <td>3</td>
+                <td>7</td>
+            </tr>
+            <tr class="parzysty">
+                <td>C++</td>
+                <td>4</td>
+                <td>4</td>
+            </tr>
+            <tr>
+                <td>C#</td>
+                <td>5</td>
+                <td>6</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" style="text-align: center;">
+                    Na podstawie:<br>
+                    <a href="http://www.tiobe.com/index.php/content/paperinfo/tpci/index.html">
+                        http://www.tiobe.com/index.php/content/paperinfo/tpci/index.html
+                    </a><br>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Szybki kurs HTML - Tabele</title>
+        <style>
+        .czerwone {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+    <script src="walidacja.js"></script>
+</head>
+<body style="background-color:rgb(131, 180, 255);">
+<h2>Podstawowe znaczniki do tworzenia tabel to:</h2>
+    
+    <ul>
+        <li>&lt;form&gt; - znacznik podstawowy zawierający pola formularza</li>
+        <li>&lt;input&gt; - znacznik umożliwia wstawienie różnych pól (pole tekstowe, przycisk typu</li>
+        radio, przycisk typu checkbox) w zalezności od wartości jego atrybutu type
+        <li>&lt;select&gt; - pole formularza typu lista rozwijana</li>
+        <li>&lt;textarea&gt; - pole formularza typu obszar tekstowy</li>
+        <li>&lt;button&gt; - pole formularza typu przycisk</li>
+    </ul>
+    
+    <h2>Przykladowy formularz HTML:</h2>
+
+    <form method="post" action="mailto:xxx@xxx.xx" onsubmit="return sprawdz()">
+        <table>
+            <tr>
+                <td>Nazwisko:</td>
+                <td><input name="nazw" size="30" id="nazw" /></td>
+                <td id="nazw_error" class="czerwone"></td>
+            </tr>
+            <tr>
+                <td>Wiek:</td>
+                <td><input name="wiek" size="30" id="wiek" /></td>
+                <td id="wiek_error" class="czerwone"></td>
+            </tr>
+            <tr>
+                <td>Państwo:</td>
+                <td>
+                    <select name="kraj" id="kraj">
+                        <option value="pl" selected="selected">Polska</option>
+                        <option value="gb">Wielka Brytania</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Adres e-mail:</td>
+                <td><input name="email" size="30" id="email" /></td>
+                <td id="email_error" class="czerwone"></td>
+            </tr>
+        </table>
+
+    
+    <h4>Zamawiam tutorial z języka:</h4>
+
+        <p>
+            <input name="php" type="checkbox" id="php" /> PHP
+            <input name="c" type="checkbox" id="c" /> C/C++
+            <input name="java" type="checkbox" id="java" /> Java
+            <span id="produkt_error" class="czerwone"></span>
+        </p>
+
+        <h4>Sposób zapłaty:</h4>
+        <p>
+            <input name="zaplata" id="zaplata1" type="radio" value="euro" /> eurocard
+            <input name="zaplata" id="zaplata2" type="radio" value="visa" /> visa
+            <input name="zaplata" id="zaplata3" type="radio" value="przelew" /> przelew bankowy
+            <span id="zaplata_error" class="czerwone"></span>
+        </p>
+
+        <p>
+            <input type="submit" value="Wyślij" />
+            <input type="reset" value="Anuluj" />
+        </p>
+
+</body>
+</html>

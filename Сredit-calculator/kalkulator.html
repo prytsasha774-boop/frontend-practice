@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator</title>
+  <script src="JS/funkcje.js"></script>
+  <link rel="stylesheet" href="CSS/kalkulator.css">
+</head>
+<body>
+  
+  <div class="calculator-container">
+    <div class="calculator-title">Prosty kalkulator</div>
+      <h2><span class="label-bold">Wpisz liczby:</span> <span class="label-bold" style="margin-left: 40px;">Wskaż działanie</span></h2>
+      <table>
+        <tr>
+          <td class="label-bold">X:</td>
+          <td rowspan="4">
+            <label><input type="radio" name="operator" value="dodaj" /> +</label><br />
+            <label><input type="radio" name="operator" value="odejmij" /> -</label><br />
+            <label><input type="radio" name="operator" value="mnoz" /> *</label><br />
+            <label><input type="radio" name="operator" value="dziel" /> /</label>
+          </td>
+        </tr>
+        <tr>
+          <td><input id="x" type="number" /></td>
+        </tr>
+        <tr>
+          <td class="label-bold">Y:</td>
+        </tr>
+        <tr>
+          <td><input id="y" type="number" /></td>
+        </tr>
+        <tr>
+          <td><button onclick="oblicz()">Oblicz</button></td>
+          <td>Wynik:<input id="wynik" readonly type="text" /></td>
+        </tr>
+      </table>
+    </div>
+</body>
+</html>

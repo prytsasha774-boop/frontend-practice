@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator</title>
+
+    <style>
+    @font-face {
+        font-family: 'Digital';
+        src: url('digital.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+    }
+
+    body {
+        background-color: #f0f0f0;
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+    }
+
+    form[name="Keypad"] {
+        border: 2px solid #aaa;
+        background: #ddd;
+        padding: 10px;
+        border-radius: 5px;
+        box-shadow: inset 1px 1px 5px #fff,
+                    inset -1px -1px 5px #999;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        font-size: 1.5em;
+        padding: 5px;
+        margin: 0;
+        text-align: right;
+        box-sizing: border-box;
+        border: 2px inset #bbb;
+        border-radius: 2px;
+        background: #eee;
+        color: black;
+        font-family: 'Digital', monospace;
+    }
+
+    input[type="button"] {
+        width: 50px;
+        height: 35px;
+        margin: 3px;
+        font-size: 1em;
+        border: 2px inset #bbb;
+        border-radius: 3px;
+        background: #ccc;
+        box-shadow: inset 1px 1px 2px #fff,
+                    inset -1px -1px 2px #999;
+        cursor: pointer;
+        user-select: none;
+        transition: background 0.2s;
+    }
+
+    input[type="button"]:active {
+        border-style: outset;
+        box-shadow: none;
+        background: #bbb;
+    }
+
+    table {
+        border-collapse: separate;
+        border-spacing: 4px 6px;
+    }
+
+    td {
+        padding: 0;
+        vertical-align: middle;
+    }
+
+    .display-cell {
+        width: 180px;
+        padding-right: 6px;
+    }
+
+    .button-cell {
+        width: 58px;
+        text-align: center;
+    }
+    </style>
+
+    <script>
+    var Accum = 0;
+    var PendingOp = "";
+    var FlagNewNum = false;
+
+    function NumPressed(num) {
+        let disp = document.Keypad.Wyswietlacz;
+
+        if (FlagNewNum) {
+            disp.value = num;
+            FlagNewNum = false;
+        } else {
+            if (disp.value === "0")
+                disp.value = num;
+            else
+                disp.value += num;
+        }
+    }
+
+    function Decimal() {
+        let disp = document.Keypad.Wyswietlacz;
+
+        if (FlagNewNum) {
+            disp.value = "0.";
+            FlagNewNum = false;
+            return;
+        }
+
+        if (!disp.value.includes(".")) {
+            disp.value += ".";
+        }
+    }
+
+    function Operation(op) {
+        let disp = document.Keypad.Wyswietlacz;
+        let value = parseFloat(disp.value);
+
+        if (!FlagNewNum || PendingOp === "=") {
+            if (PendingOp === "+") Accum += value;
+            else if (PendingOp === "-") Accum -= value;
+            else if (PendingOp === "*") Accum *= value;
+            else if (PendingOp === "/") Accum /= value;
+            else Accum = value;
+        }
+
+        disp.value = Accum;
+        PendingOp = op;
+        FlagNewNum = true;
+    }
+
+    function ClearEntry() {
+        document.Keypad.Wyswietlacz.value = "0";
+        FlagNewNum = true;
+    }
+
+    function Clear() {
+        Accum = 0;
+        PendingOp = "";
+        ClearEntry();
+    }
+
+    function Neg() {
+        let disp = document.Keypad.Wyswietlacz;
+        disp.value = parseFloat(disp.value) * -1;
+    }
+
+    function Percent() {
+        let disp = document.Keypad.Wyswietlacz;
+        disp.value = (parseFloat(disp.value) / 100) * Accum;
+    }
+
+    function Pi() {
+        let disp = document.Keypad.Wyswietlacz;
+        disp.value = Math.PI.toFixed(8);
+        FlagNewNum = true;
+    }
+
+    function Sqrt() {
+        let disp = document.Keypad.Wyswietlacz;
+        disp.value = Math.sqrt(parseFloat(disp.value));
+        FlagNewNum = true;
+    }
+
+    function Ln() {
+        let disp = document.Keypad.Wyswietlacz;
+        disp.value = Math.log(parseFloat(disp.value));
+        FlagNewNum = true;
+    }
+
+    function Square() {
+        let disp = document.Keypad.Wyswietlacz;
+        let v = parseFloat(disp.value);
+        disp.value = v * v;
+        FlagNewNum = true;
+    }
+
+    function Sin() {
+        let disp = document.Keypad.Wyswietlacz;
+        disp.value = Math.sin(parseFloat(disp.value));
+        FlagNewNum = true;
+    }
+
+    function Cos() {
+        let disp = document.Keypad.Wyswietlacz;
+        disp.value = Math.cos(parseFloat(disp.value));
+        FlagNewNum = true;
+    }
+
+    function Tan() {
+        let disp = document.Keypad.Wyswietlacz;
+        disp.value = Math.tan(parseFloat(disp.value));
+        FlagNewNum = true;
+    }
+    </script>
+
+</head>
+<body>
+
+<form name="Keypad">
+<table>
+<tr>
+    <td colspan="3" class="display-cell">
+        <input name="Wyswietlacz" type="text" size="24" value="0" readonly>
+    </td>
+    <td class="button-cell"><input type="button" value=" π " onclick="Pi()"></td>
+    <td class="button-cell"><input type="button" value=" C " onclick="Clear()"></td>
+    <td class="button-cell"><input type="button" value=" CE " onclick="ClearEntry()"></td>
+</tr>
+
+<tr>
+    <td class="button-cell"><input type="button" value=" 7 " onclick="NumPressed(7)"></td>
+    <td class="button-cell"><input type="button" value=" 8 " onclick="NumPressed(8)"></td>
+    <td class="button-cell"><input type="button" value=" 9 " onclick="NumPressed(9)"></td>
+    <td class="button-cell"><input type="button" value=" √ " onclick="Sqrt()"></td>
+    <td class="button-cell"><input type="button" value=" +/- " onclick="Neg()"></td>
+    <td class="button-cell"><input type="button" value=" % " onclick="Percent()"></td>
+</tr>
+
+<tr>
+    <td class="button-cell"><input type="button" value=" 4 " onclick="NumPressed(4)"></td>
+    <td class="button-cell"><input type="button" value=" 5 " onclick="NumPressed(5)"></td>
+    <td class="button-cell"><input type="button" value=" 6 " onclick="NumPressed(6)"></td>
+    <td class="button-cell"><input type="button" value=" ln " onclick="Ln()"></td>
+    <td class="button-cell"><input type="button" value=" + " onclick="Operation('+')"></td>
+    <td class="button-cell"><input type="button" value=" - " onclick="Operation('-')"></td>
+</tr>
+
+<tr>
+    <td class="button-cell"><input type="button" value=" 1 " onclick="NumPressed(1)"></td>
+    <td class="button-cell"><input type="button" value=" 2 " onclick="NumPressed(2)"></td>
+    <td class="button-cell"><input type="button" value=" 3 " onclick="NumPressed(3)"></td>
+    <td class="button-cell"><input type="button" value=" x² " onclick="Square()"></td>
+    <td class="button-cell"><input type="button" value=" * " onclick="Operation('*')"></td>
+    <td class="button-cell"><input type="button" value=" / " onclick="Operation('/')"></td>
+</tr>
+
+<tr>
+    <td class="button-cell"><input type="button" value=" 0 " onclick="NumPressed(0)"></td>
+    <td class="button-cell"><input type="button" value=" . " onclick="Decimal()"></td>
+    <td class="button-cell"><input type="button" value=" sin " onclick="Sin()"></td>
+    <td class="button-cell"><input type="button" value=" cos " onclick="Cos()"></td>
+    <td class="button-cell"><input type="button" value=" tan " onclick="Tan()"></td>
+    <td class="button-cell"><input type="button" value=" = " onclick="Operation('=')"></td>
+</tr>
+</table>
+</form>
+
+</body>
+</html>

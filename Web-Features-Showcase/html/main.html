@@ -1,0 +1,117 @@
+<!--
+Projekt przedstawia stronę internetową wykonaną w technologii HTML.
+Strona ma charakter edukacyjny i prezentuje wybrane technologie frontendowe.
+
+Na stronie znajdują się informacje o:
+- geolokalizacji użytkownika,
+- Local Storage,
+- Session Storage,
+- plikach cookies.
+
+Projekt składa się z menu nawigacyjnego, sekcji głównej
+oraz kilku sekcji opisujących poszczególne technologie.
+Całość została uzupełniona o style CSS oraz skrypt JavaScript.
+-->
+
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Frontend</title>
+
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<div class="burger" id="burger">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<header class="header" id="header">
+  <nav class="nav">
+    <a href="main.html">Home</a>
+    <a href="geo.html">Geolokalizacja</a>
+    <a href="local.html">Local Storage</a>
+    <a href="session.html">Session Storage</a>
+    <a href="cookies.html">Cookies</a>
+  </nav>
+</header>
+
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Technologie Frontendowe</h1>
+        <p>
+            Poznaj nowoczesne oraz klasyczne mechanizmy przechowywania danych
+            w przeglądarce oraz możliwości geolokalizacji użytkownika.
+        </p>
+    </div>
+</section>
+
+<section class="feature right">
+    <div class="image-box">
+        <img src="../images/geo.jpg" alt="Geolokalizacja">
+    </div>
+    <div class="text">
+        <h2>Geolokalizacja</h2>
+        <p>
+            Technologia pozwalająca określić aktualne położenie użytkownika
+            na podstawie danych przeglądarki i GPS.
+        </p>
+        <a href="geo.html" class="btn">Zobacz więcej</a>
+    </div>
+</section>
+
+<section class="feature left">
+    <div class="image-box2">
+        <img src="/images/local.jpg" alt="LocalStorage">
+    </div>
+    <div class="text">
+        <h2>Local Storage</h2>
+        <p>
+            Mechanizm przechowywania danych w przeglądarce użytkownika
+            bez limitu czasu – dane pozostają nawet po zamknięciu strony.
+        </p>
+        <a href="local.html" class="btn">Zobacz więcej</a>
+    </div>
+</section>
+
+<section class="feature right">
+    <div class="image-box3">
+        <img src="/images/session.jpg" alt="SessionStorage">
+    </div>
+    <div class="text">
+        <h2>Session Storage</h2>
+        <p>
+            Tymczasowe przechowywanie danych dostępnych tylko
+            w trakcie jednej sesji przeglądarki.
+        </p>
+        <a href="session.html" class="btn">Zobacz więcej</a>
+    </div>
+</section>
+
+<section class="feature left">
+    <div class="image-box4">
+        <img src="../images/cookie.jpg" alt="Cookie">
+    </div>
+    <div class="text">
+        <h2>Pliki Cookie</h2>
+        <p>
+            Małe dane, które przeglądarka przechowuje i wysyła na serwer w razie potrzeby.
+            Stosowane np. do zgód RODO i personalizacji.
+        </p>
+        <a href="cookies.html" class="btn">Zobacz więcej</a>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>© School 2026 Wszystkie prawa zastrzeżone.</p>
+</footer>
+
+
+<script src="../js/main.js"></script>
+</body>
+</html>

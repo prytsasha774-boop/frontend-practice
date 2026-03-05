@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Zadanie 13.2 – localStorage</title>
+</head>
+<body>
+
+<h2>LocalStorage – kolory</h2>
+
+<form>
+    <input id="hex" placeholder="RGB hex"><br>
+    <input id="name" placeholder="Nazwa koloru"><br><br>
+
+    <button type="button" onclick="saveLS()">Zapisz parę</button>
+    <button type="button" onclick="showLS()">Pokaż wszystkie pary</button>
+    <button type="button" onclick="clearLS()">Usuń dane</button>
+</form>
+
+<h3>Wynik:</h3>
+<div id="result"></div>
+
+<script>
+function saveLS() {
+    localStorage.setItem(
+        document.getElementById("hex").value,
+        document.getElementById("name").value
+    );
+}
+
+function showLS() {
+    let out = "<ul>";
+    for (let i = 0; i < localStorage.length; i++) {
+        let k = localStorage.key(i);
+        out += `<li>${k} : ${localStorage.getItem(k)}</li>`;
+    }
+    out += "</ul>";
+    document.getElementById("result").innerHTML = out;
+}
+
+function clearLS() {
+    localStorage.clear();
+    document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>

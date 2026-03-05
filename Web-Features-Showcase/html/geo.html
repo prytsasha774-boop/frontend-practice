@@ -1,0 +1,74 @@
+<!--
+Strona prezentuje działanie mechanizmu geolokalizacji w przeglądarce.
+Użytkownik może sprawdzić swoje aktualne położenie oraz zobaczyć je
+na mapie Google.
+
+Projekt zawiera przycisk umożliwiający pobranie lokalizacji użytkownika
+oraz sekcję wyświetlającą współrzędne geograficzne i mapę.
+-->
+
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Geolokalizacja</title>
+
+    <link rel="stylesheet" href="../css/geo.css">
+</head>
+
+<script src="https://maps.google.com/maps/api/js?sensor=false"></script>
+
+<body>
+
+<div class="burger" id="burger">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<header class="header" id="header">
+  <nav class="nav">
+    <a href="main.html">Home</a>
+    <a href="geo.html">Geolokalizacja</a>
+    <a href="local.html">Local Storage</a>
+    <a href="session.html">Session Storage</a>
+    <a href="cookies.html">Cookies</a>
+  </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Geolokalizacja</h1>
+        <p>
+            Poznaj swoją lokalizację i zobacz ją na mapie Google
+        </p>
+        <a onclick="scrollToMap()" class="btn">Do mapy</a>
+    </div>
+</section>
+
+<div class="geo-container">
+    <div class="geo-card" id="geo-info">
+        <h3>Twoja lokalizacja</h3>
+        <div id="geo" class="geo-coordinates">
+            Kliknij poniżej aby zobaczyć swoją lokalizację.
+        </div>
+    </div>
+
+    <div class="geo-card" id="geo-map">
+        <div id="mapka" style="width:100%; height:100%; background:#ccc;"></div>
+    </div>
+</div>
+
+<div style="text-align:center; margin-bottom: 20px;">
+    <a onclick="getLocation()" class="btn">Pokaż moją lokalizację</a>
+</div>
+
+<footer class="footer">
+    <p>© School 2026 Wszystkie prawa zastrzeżone.</p>
+</footer>
+
+
+<script src="../js/geo.js"></script>
+</body>
+</html>

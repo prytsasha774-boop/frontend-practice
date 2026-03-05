@@ -1,0 +1,18 @@
+label {
+    display: block;
+}
+
+.radio-row {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.row {
+    display: flex;
+    align-items: flex-end;
+}
+
+.row select {
+    width: 100px;
+    margin-left: 2px;
+}

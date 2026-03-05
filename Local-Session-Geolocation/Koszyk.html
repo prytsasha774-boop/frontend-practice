@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Koszyk – JSON + localStorage</title>
+</head>
+<body>
+
+<h2>Koszyk</h2>
+
+<form>
+    <input id="nazwa" placeholder="Nazwa produktu"><br>
+    <input id="cena" placeholder="Cena" type="number"><br>
+    <input id="kolor" placeholder="Kolor"><br>
+    <input id="sztuk" placeholder="Liczba sztuk" type="number"><br><br>
+
+    <button type="button" onclick="addProduct()">Zapisz produkt do koszyka</button>
+    <button type="button" onclick="showCart()">Wyświetl koszyk</button>
+    <button type="button" onclick="clearCart()">Usuń wszystkie produkty</button>
+</form>
+
+<h3>Wynik:</h3>
+<div id="result"></div>
+
+<script>
+function addProduct() {
+    let item = {
+        nazwa: document.getElementById("nazwa").value,
+        cena: Number(document.getElementById("cena").value),
+        kolor: document.getElementById("kolor").value,
+        sztuk: Number(document.getElementById("sztuk").value)
+    };
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(item);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Produkt dodany!");
+}
+
+function showCart() {
+    let cart = JSON.parse(localStorage.getItem("cart"));
+
+    if (!cart || cart.length === 0) {
+        document.getElementById("result").innerHTML =
+            "<p>Koszyk jest pusty.</p>";
+        return;
+    }
+
+    let html = `<table border="1" cellpadding="4">
+        <tr><th>Nazwa</th><th>Cena</th><th>Kolor</th><th>Ilość</th></tr>`;
+
+    cart.forEach(p => {
+        html += `<tr>
+            <td>${p.nazwa}</td>
+            <td>${p.cena}</td>
+            <td>${p.kolor}</td>
+            <td>${p.sztuk}</td>
+        </tr>`;
+    });
+
+    html += "</table>";
+    document.getElementById("result").innerHTML = html;
+}
+
+function clearCart() {
+    localStorage.removeItem("cart");
+    document.getElementById("result").innerHTML = "";
+    alert("Koszyk wyczyszczony!");
+}
+</script>
+
+</body>
+</html>

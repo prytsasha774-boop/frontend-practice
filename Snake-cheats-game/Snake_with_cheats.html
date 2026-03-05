@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake Game</title>
+<style>
+canvas {
+    border: 1px solid #000;
+}
+</style>
+</head>
+<body>
+<canvas id="snakeCanvas" width="800" height="400"></canvas>  <!-- Zmiana rozmiaru planszy nie psuje logiki gry -->
+<div>Liczba punktów: <span id="scoreDisplay">0</span></div>
+<div>Liczba żyć: <span id="livesDisplay">1</span></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const canvas = document.getElementById('snakeCanvas');
+    const ctx = canvas.getContext('2d');
+    const snakeSize = 20;
+
+    let snake = [{ x: 0, y: 0 }];
+    let direction = 'right';
+    let score = 0;
+
+    const foodPattern = [
+        0, 0, 0,       // 3 zwykłe jedzenia
+        1, 1,          // 2 życia
+        0, 0, 0, 0, 0, // 5 zwykłych jedzeń
+        2,             // 1 podwójne jedzenie
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, // 10 zwykłych jedzeń
+        2, 2, 2,       // 3 podwójne jedzenia
+        0, 0, 0, 0, 0, 0, 0, 0        // pozostałe zwykłe jedzenia, żeby razem było 40
+    ];
+
+    function generateFoodFromPattern(counter) {
+    const type = foodPattern[counter % foodPattern.length];
+    return {
+        x: Math.floor(Math.random() * (canvas.width / snakeSize)) * snakeSize,
+        y: Math.floor(Math.random() * (canvas.height / snakeSize)) * snakeSize,
+        double: type === 2,
+        life: type === 1
+        };
+    }
+
+
+    // Dodatkowe życie
+    let extraLife = false;
+    let extraLifeFood = generateExtraLife();
+
+    function generateExtraLife() {
+        return {
+            x: Math.floor(Math.random() * (canvas.width / snakeSize)) * snakeSize,
+            y: Math.floor(Math.random() * (canvas.height / snakeSize)) * snakeSize
+        };
+    }
+
+    function drawExtraLife() {
+        ctx.fillStyle = '#0000CC';
+        ctx.fillRect(extraLifeFood.x, extraLifeFood.y, snakeSize, snakeSize);
+    }
+
+    function checkExtraLifeCollision() {
+        if (snake[0].x === extraLifeFood.x && snake[0].y === extraLifeFood.y) {
+            extraLife = true;
+            extraLifeFood = generateExtraLife();
+        }
+    }
+
+    const _update = update;
+    update = function() {
+        _update();
+        drawExtraLife();
+        checkExtraLifeCollision();
+    };
+
+    const _gameOver = gameOver;
+    gameOver = function() {
+        if (extraLife) {
+            extraLife = false;
+            alert(`Masz jeszcze jedno życie! Zdobyłeś ${score} punktów.`);
+            snake = [{ x: 0, y: 0 }];
+            direction = 'right';
+        } else _gameOver();
+    };
+
+    // Podwójne jedzenie
+    let foodCounter = 0; // licznik jedzenia
+
+    function generateFood() {
+        const x = Math.floor(Math.random() * (canvas.width / snakeSize)) * snakeSize;
+        const y = Math.floor(Math.random() * (canvas.height / snakeSize)) * snakeSize;
+        foodCounter++;
+        const double = (foodCounter % 5 === 0); // co 5-te jedzenie podwójne
+        return { x, y, double };
+    }
+
+    function drawFood() {
+        ctx.fillStyle = food.double ? '#FFA500' : '#CC0000'; // pomarańczowy
+        ctx.fillRect(food.x, food.y, snakeSize, snakeSize);
+    }
+
+    function checkCollision() {
+        if (snake[0].x === food.x && snake[0].y === food.y) {
+            const growth = food.double ? 2 : 1; // podwójne jedzenie daje 2 segmenty
+            for (let i = 0; i < growth; i++) {
+                snake.push({});
+            }
+            score++;
+            food = generateFood();
+        }
+
+        // kolizja ze ścianą
+        if (snake[0].x < 0 || snake[0].x >= canvas.width ||
+            snake[0].y < 0 || snake[0].y >= canvas.height
+        ) {
+            gameOver();
+        }
+
+        // kolizja z samym sobą
+        for (let i = 1; i < snake.length; i++) {
+            if (snake[0].x === snake[i].x && snake[0].y === snake[i].y) {
+                gameOver();
+            }
+        }
+    }
+
+    // Rysuje węża
+    function drawSnake() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        snake.forEach(segment => {
+            ctx.fillStyle = '#00CC00'; // zielony
+            ctx.fillRect(segment.x, segment.y, snakeSize, snakeSize);
+        });
+    }
+
+
+    // Resetuje grę po przegranej
+    function gameOver() {
+        alert(`Game Over! Twój wynik: ${score}`);
+        snake = [{ x: 0, y: 0 }];
+        direction = 'right';
+        score = 0;
+        food = generateFood();
+    }
+
+    // Automatyczne jedzenie
+    function autoEat() {
+        const head = snake[0];
+
+        if (head.x === food.x && Math.abs(head.y - food.y) === snakeSize) {
+            direction = (head.y < food.y) ? 'down' : 'up';
+        } else if (head.y === food.y && Math.abs(head.x - food.x) === snakeSize) {
+            direction = (head.x < food.x) ? 'right' : 'left';
+        }
+    }
+
+    // Aktualizuje pozycję węża i rysuje elementy
+    function update() {
+        autoEat();
+
+        for (let i = snake.length - 1; i > 0; i--) {
+            snake[i].x = snake[i - 1].x;
+            snake[i].y = snake[i - 1].y;
+        }
+
+        // 
+        if (snake[0].y < 0) {
+            snake[0].y = 0;
+            direction = (snake[0].x < canvas.width / 2) ? 'right' : 'left';
+        }
+
+        if (snake[0].y >= canvas.height) {
+            snake[0].y = canvas.height - snakeSize;
+            direction = (snake[0].x < canvas.width / 2) ? 'right' : 'left';
+        }
+
+        switch (direction) {
+            case 'up':
+                snake[0].y -= snakeSize;
+                break;
+            case 'down':
+                snake[0].y += snakeSize;
+                break;
+            case 'left':
+                snake[0].x -= snakeSize;
+                break;
+            case 'right':
+                snake[0].x += snakeSize;
+                break;
+        }
+
+        // CHEAT: od góry i od dołu
+        if (snake[0].y < 0) {
+            if (direction === 'up') {
+                direction = (snake[0].x < canvas.width / 2) ? 'right' : 'left';
+                snake[0].y = 0;
+            }
+        }
+        if (snake[0].y >= canvas.height) {
+            if (direction === 'down') {
+                direction = (snake[0].x < canvas.width / 2) ? 'right' : 'left';
+                snake[0].y = canvas.height - snakeSize;
+            }
+        }
+
+        // CHEAT: ochrona przed lewą ścianą
+            if (snake[0].x < 0) {
+            snake[0].x = 0;
+            if (snake[0].y < canvas.height / 2) {
+                snake[0].y -= snakeSize;
+            } else {
+                snake[0].y += snakeSize;
+            }
+        }
+
+        // CHEAT: teleport z prawej strony na lewą
+        if (snake[0].x >= canvas.width) {
+            snake[0].x = 0;
+        }
+
+        checkCollision();
+        drawSnake();
+        drawFood();
+
+        // Aktualizacja wyświetlaczy
+        document.getElementById('scoreDisplay').textContent = score;
+        document.getElementById('livesDisplay').textContent = extraLife ? 1 : 0;
+    }
+
+    // Obsługa sterowania klawiaturą
+    document.addEventListener('keydown', (e) => {
+        switch (e.key) {
+            case 'ArrowUp':
+                if (direction !== 'down') direction = 'up';
+                break;
+            case 'ArrowDown':
+                if (direction !== 'up') direction = 'down';
+                break;
+            case 'ArrowLeft':
+                if (direction !== 'right') direction = 'left';
+                break;
+            case 'ArrowRight':
+                if (direction !== 'left') direction = 'right';
+                break;
+        }
+    });
+
+
+    // Uruchomienie pętli gry
+    setInterval(update, 100);
+
+    // Inicjalne jedzenie
+    let food = generateFood();
+
+});
+</script>
+</body>
+</html>

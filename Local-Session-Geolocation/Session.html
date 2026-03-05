@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Zadanie 13.1 – sessionStorage</title>
+<style>
+    body { font-family: Arial; margin: 20px; }
+    input { margin: 5px; }
+</style>
+</head>
+<body>
+
+<h2>SessionStorage – kolory</h2>
+
+<form>
+    <label>Kod RGB (hex 6 cyfr):</label><br>
+    <input type="text" id="hex" placeholder="np. FF00AA"><br>
+
+    <label>Nazwa koloru:</label><br>
+    <input type="text" id="name" placeholder="np. Różowy"><br><br>
+
+    <button type="button" onclick="savePair()">Zapisz parę</button>
+    <button type="button" onclick="showPairs()">Pokaż wszystkie pary</button>
+    <button type="button" onclick="clearPairs()">Usuń dane</button>
+</form>
+
+<h3>Wynik:</h3>
+<div id="result"></div>
+
+<script>
+if (!window.sessionStorage) {
+    alert("Twoja przeglądarka nie obsługuje sessionStorage!");
+}
+
+function savePair() {
+    const hex = document.getElementById("hex").value.trim();
+    const name = document.getElementById("name").value.trim();
+
+    if (!hex || !name) {
+        alert("Wprowadź oba pola!");
+        return;
+    }
+
+    sessionStorage.setItem(hex, name);
+    alert("Zapisano!");
+}
+
+function showPairs() {
+    let output = "<ul>";
+    for (let i = 0; i < sessionStorage.length; i++) {
+        let key = sessionStorage.key(i);
+        let value = sessionStorage.getItem(key);
+        output += `<li>${key} : ${value}</li>`;
+    }
+    output += "</ul>";
+    document.getElementById("result").innerHTML = output;
+}
+
+function clearPairs() {
+    sessionStorage.clear();
+    document.getElementById("result").innerHTML = "";
+    alert("Wyczyszczono sessionStorage!");
+}
+</script>
+
+</body>
+</html>

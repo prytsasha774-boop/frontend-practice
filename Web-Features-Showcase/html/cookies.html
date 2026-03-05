@@ -1,0 +1,80 @@
+<!--
+Strona prezentuje działanie plików cookies w przeglądarce.
+Użytkownik może tworzyć własne cookies, przeglądać je oraz usuwać.
+
+Cookies służą do przechowywania ustawień i danych sesji użytkownika.
+-->
+
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Cookies</title>
+
+    <link rel="stylesheet" href="../css/cookies.css">
+</head>
+
+<body>
+
+<div class="burger" id="burger">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<header class="header" id="header">
+  <nav class="nav">
+    <a href="main.html">Home</a>
+    <a href="geo.html">Geolokalizacja</a>
+    <a href="local.html">Local Storage</a>
+    <a href="session.html">Session Storage</a>
+    <a href="cookies.html">Cookies</a>
+  </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Cookies</h1>
+        <p>
+            Cookies to niewielkie pliki zapisywane w przeglądarce użytkownika.
+            Służą do przechowywania ustawień, danych sesji oraz poprawy działania strony.
+        </p>
+        <a onclick="scrollToCookies()" class="btn">Do Cookies</a>
+    </div>
+</section>
+
+<div class="local-container" id="cookies">
+
+    <div class="local-card">
+        <h3>Tworzenie cookie</h3>
+
+        <div class="local-card-insert">
+            <p>Cookie zapisuje dane w przeglądarce użytkownika.</p>
+            <br>
+            <p><code>username=Student</code></p>
+        </div>
+        <br>
+
+        <a onclick="createCookie()" class="btnSec">Utwórz cookie</a>
+    </div>
+
+    <div class="local-card">
+        <h3>Wszystkie cookies</h3>
+
+        <div id="allCookies" class="local-result"></div>
+
+        <a onclick="showCookies()" class="btnSec">Pokaż cookies</a>
+        <a onclick="deleteCookie()" class="btnSec">Usuń cookie</a>
+    </div>
+
+</div>
+
+
+<footer class="footer">
+    <p>© School 2026 Wszystkie prawa zastrzeżone.</p>
+</footer>
+
+<script src="../js/cookies.js"></script>
+</body>
+</html>

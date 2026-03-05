@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Kalkulator</title>
+
+<style>
+@font-face {
+    font-family: 'Digital';
+    src: url('digital.ttf') format('truetype');
+}
+
+body {
+    background-color: #e8e8e8;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+    font-family: Arial, sans-serif;
+}
+
+.calc {
+    background: #3f3f3f;
+    padding: 20px;
+    border-radius: 15px;
+    width: 520px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.3);
+}
+
+.display {
+    width: 96%;
+    height: 60px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 2.3em;
+    background: #ffffff;
+    font-family: 'Digital', monospace;
+    padding: 10px;
+    text-align: right;
+    border: 2px solid black;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+button {
+    height: 55px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 6px;
+    background: #5a5a5a;
+    color: white;
+    cursor: pointer;
+}
+
+button.white {
+    background: white;
+    color: black;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.empty {
+    background: transparent;
+}
+</style>
+
+</style>
+
+<script>
+let angleMode = "DEG";
+let arcMode = false;
+
+function disp() {
+    return document.getElementById("wysw");
+}
+
+function checkBrackets() {
+    let d = disp();
+    let expr = d.value;
+    let balance = 0;
+
+    for (let ch of expr) {
+        if (ch === "(") balance++;
+        else if (ch === ")") balance--;
+        if (balance < 0) break;
+    }
+
+    if (balance !== 0) {
+        d.style.border = "2px solid red";
+    } else {
+        d.style.border = "2px solid black";
+    }
+}
+
+function NumPressed(n) {
+    let d = disp();
+    if (d.value === "0") d.value = n;
+    else d.value += n;
+    checkBrackets();
+}
+
+function AddChar(ch) {
+    let d = disp();
+    if (d.value === "0") d.value = ch;
+    else d.value += ch;
+    checkBrackets();
+}
+
+function Decimal() {
+    let d = disp();
+    if (!d.value.endsWith(".")) d.value += ".";
+    checkBrackets();
+}
+
+function ClearEntry() {
+    disp().value = "0";
+    checkBrackets();
+}
+
+function Backspace() {
+    let d = disp();
+    d.value = d.value.slice(0, -1);
+    if (d.value === "") d.value = "0";
+    checkBrackets();
+}
+
+function Pi() {
+    let d = disp();
+    if (d.value === "0") d.value = Math.PI;
+    else d.value += Math.PI;
+    checkBrackets();
+}
+
+function ConstE() {
+    let d = disp();
+    if (d.value === "0") d.value = Math.E;
+    else d.value += Math.E;
+    checkBrackets();
+}
+
+function ToggleDeg() {
+    let btn = document.getElementById("deg-btn");
+    angleMode = angleMode === "DEG" ? "RAD" : "DEG";
+    btn.innerText = angleMode;
+}
+
+function ToggleArc() {
+    arcMode = !arcMode;
+    document.getElementById("arc-btn").innerText = arcMode ? "ARC ON" : "ARC";
+}
+
+function insertFunction(funcName) {
+    let d = disp();
+    const insert = funcName + "(";
+    
+    if (d.value !== "0" && /[0-9+\-*/.^√!]/.test(d.value[d.value.length - 1])) {
+        d.value += insert;
+    } else {
+        d.value = insert;
+    }
+    checkBrackets();
+}
+
+
+function Sin() { insertFunction("sin"); }
+function Cos() { insertFunction("cos"); }
+function Tan() { insertFunction("tan"); }
+function Ctg() { insertFunction("ctg"); }
+function Ln() { insertFunction("ln"); }
+function Log10() { insertFunction("log10"); }
+function Sqrt() { insertFunction("sqrt"); }
+function Power() { AddChar("**"); }
+function Factorial() { insertFunction("fact"); }
+function RootN() { insertFunction("root"); }
+
+function Percent() {
+    let d = disp();
+    let expr = d.value;
+    let opIndex = Math.max(expr.lastIndexOf("+"), expr.lastIndexOf("-"), expr.lastIndexOf("*"), expr.lastIndexOf("/"));
+    if (opIndex === -1) {
+        d.value = parseFloat(expr) / 100;
+        checkBrackets();
+        return;
+    }
+    let left = expr.substring(0, opIndex);
+    let op = expr[opIndex];
+    let right = expr.substring(opIndex + 1);
+    let a = eval(left);
+    let b = parseFloat(right);
+    if (isNaN(a) || isNaN(b)) return;
+    let result = 0;
+    switch (op) {
+        case "+": result = a + (a * b / 100); break;
+        case "-": result = a - (a * b / 100); break;
+        case "*": result = a * (b / 100); break;
+        case "/": result = a / (b / 100); break;
+    }
+    d.value = result;
+    checkBrackets();
+}
+
+function toRad(x) {
+    return angleMode === "DEG" ? x * Math.PI/180 : x;
+}
+function fromRad(x) {
+    return angleMode === "DEG" ? x * 180/Math.PI : x;
+}
+
+function sin(x) { return arcMode ? fromRad(Math.asin(x)) : Math.sin(toRad(x)); }
+function cos(x) { return arcMode ? fromRad(Math.acos(x)) : Math.cos(toRad(x)); }
+function tan(x) { return arcMode ? fromRad(Math.atan(x)) : Math.tan(toRad(x)); }
+function ctg(x) { return arcMode ? fromRad(Math.PI/2 - Math.atan(x)) : 1/Math.tan(toRad(x)); }
+
+function ln(x) { return Math.log(x); }
+function log10(x) { return Math.log10(x); }
+function sqrt(x) { return Math.sqrt(x); }
+
+function fact(n) {
+    n = Math.floor(n);
+    if (n < 0) return NaN;
+    let r = 1;
+    for (let i = 1; i <= n; i++) r *= i;
+    return r;
+}
+
+function Calculate() {
+    let d = disp();
+    try {
+        let expr = d.value
+            .replace(/π/g, Math.PI)
+            .replace(/e/g, Math.E)
+            .replace(/√/g, "sqrt");
+
+        d.value = eval(expr);
+    } catch {
+        d.value = "Error";
+    }
+    checkBrackets();
+}
+</script>
+
+</head>
+<body>
+
+<div class="calc">
+
+<input id="wysw" class="display" type="text" value="0" readonly>
+
+<div class="buttons">
+    <div class="empty"></div>
+    <button onclick="ToggleArc()" id="arc-btn">ARC</button>
+    <button id="deg-btn" onclick="ToggleDeg()">DEG</button>
+    <button onclick="AddChar('(')">(</button>
+    <button onclick="AddChar(')')">)</button>
+    <button onclick="Percent()">%</button>
+    <button onclick="ClearEntry()">CE</button>
+    <button onclick="Backspace()">⌫</button>
+
+    <button onclick="Sin()">sin</button>
+    <button onclick="Ln()">ln</button>
+    <button onclick="NumPressed(7)">7</button>
+    <button onclick="NumPressed(8)">8</button>
+    <button onclick="NumPressed(9)">9</button>
+    <button onclick="AddChar('/')">/</button>
+
+    <button onclick="Pi()">π</button>
+    <button onclick="Cos()">cos</button>
+    <button onclick="Log10()">log</button>
+    <button onclick="NumPressed(4)">4</button>
+    <button onclick="NumPressed(5)">5</button>
+    <button onclick="NumPressed(6)">6</button>
+    <button onclick="AddChar('*')">*</button>
+
+    <button onclick="ConstE()">e</button>
+    <button onclick="Tan()">tan</button>
+    <button onclick="Sqrt()">√</button>
+    <button onclick="NumPressed(3)">3</button>
+    <button onclick="NumPressed(2)">2</button>
+    <button onclick="NumPressed(1)">1</button>
+    <button onclick="AddChar('-')">-</button>
+
+    <button onclick="Ctg()">ctg</button>
+    <button onclick="Factorial()">n!</button>
+    <button onclick="Power()">xʸ</button>
+    <button onclick="Decimal()">.</button>
+    <button onclick="NumPressed(0)">0</button>
+    <button onclick="Calculate()">=</button>
+    <button onclick="AddChar('+')">+</button>
+
+</div>
+</div>
+</body>
+</html>
